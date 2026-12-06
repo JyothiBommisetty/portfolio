@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#201b16"><title>Interactive portfolio</title>
+<link rel="stylesheet" href="room.css"></head><body>
+<div id="destination"></div>
+<main id="room" aria-label="Interactive garden study">
+  <div id="stage"><canvas id="view" aria-label="The vintage study, with a record player and a computer"></canvas>
+    <button id="hotspot" hidden><span class="hotglyph" aria-hidden="true">▶</span><span id="hottext">Play record</span></button>
+  </div>
+  <div id="takeover" aria-hidden="true"><img id="coverImage" alt=""></div>
+  <div id="soundControls" hidden><button id="playback">Pause music</button><button id="mute" aria-pressed="false">Mute</button></div>
+  <p id="instruction" role="status" hidden><span>scroll down to begin</span></p>
+  <div id="recovery" hidden><button id="retry">Retry connection</button><button id="direct">Open website directly</button></div>
+  <noscript>This interactive room requires JavaScript.</noscript>
+</main>
+<script type="module" src="room.js"></script></body></html>

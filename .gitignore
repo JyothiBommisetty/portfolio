@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env*
+!.env.example
+*.pem
+*.key
+.backup_pre_astra/
+ASTRA_INTEGRATION/
+intro-prototype/
+game/

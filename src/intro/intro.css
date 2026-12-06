@@ -1,0 +1,198 @@
+/* The Digital Time Machine - Intro Styles */
+:root {
+  --dtm-ivory: #F5F0E6;
+  --dtm-walnut: #8B6849;
+  --dtm-olive: #899078;
+  --dtm-cream: #D6C5A5;
+  --dtm-charcoal: #30332E;
+  --dtm-copper: #A66F45;
+}
+
+.dtm-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--dtm-ivory);
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--dtm-charcoal);
+  z-index: 99999;
+  pointer-events: auto;
+}
+
+.dtm-css3d,
+.dtm-gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dtm-css3d {
+  z-index: 1;
+}
+
+.dtm-gl {
+  z-index: 2;
+  display: block;
+}
+
+.dtm-scan {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-linear-gradient(0deg, rgba(48, 51, 46, 0.08) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+}
+
+.dtm-grade,
+.dtm-dof,
+.dtm-vig,
+.dtm-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.dtm-grade {
+  backdrop-filter: sepia(0.1) saturate(0.95) contrast(1.06) brightness(0.97);
+  -webkit-backdrop-filter: sepia(0.1) saturate(0.95) contrast(1.06) brightness(0.97);
+  background: rgba(255, 222, 170, 0.07);
+}
+
+.dtm-dof {
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 42%, transparent 55%, #000 100%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 42%, transparent 55%, #000 100%);
+}
+
+.dtm-vig {
+  background: radial-gradient(ellipse at 50% 45%, transparent 52%, rgba(70, 46, 26, 0.38) 100%);
+}
+
+.dtm-grain {
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .1 0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.dtm-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--dtm-ivory);
+}
+
+.dtm-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: var(--dtm-ivory);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  transition: opacity 0.8s;
+}
+
+.dtm-bar {
+  width: 200px;
+  height: 3px;
+  background: var(--dtm-cream);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.dtm-bar i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--dtm-copper);
+  transition: width 0.15s ease-out;
+}
+
+.dtm-ui {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+.dtm-ui h1 {
+  font-weight: 400;
+  font-size: clamp(18px, 2.6vw, 28px);
+  margin: 0 0 6px;
+  letter-spacing: 0.04em;
+  color: var(--dtm-charcoal);
+}
+
+.dtm-ui p {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--dtm-walnut);
+  animation: dtm-pulse 2.4s infinite;
+}
+
+@keyframes dtm-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.dtm-skip {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  right: 16px;
+  z-index: 6;
+  background: none;
+  border: 1px solid var(--dtm-walnut);
+  color: var(--dtm-walnut);
+  padding: 8px 14px;
+  font: 12px Georgia, serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.dtm-skip:hover {
+  background: var(--dtm-walnut);
+  color: var(--dtm-ivory);
+}
+
+/* CRT Screen Frame Wrapping - Fits the computer screen ratio completely */
+#dtm-frameWrap {
+  position: relative;
+  width: 1024px;
+  height: 534px;
+  background: #0d0e0c;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+#dtm-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+  display: block;
+  object-fit: cover;
+}
