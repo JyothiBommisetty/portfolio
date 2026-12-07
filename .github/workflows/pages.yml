@@ -28,7 +28,7 @@ jobs:
           for file in root.rglob('*'):
               if file.suffix in {'.html', '.css', '.js', '.json', '.mjs'}:
                   text = re.sub(pattern, r'\1/portfolio/', file.read_text())
-                  file.write_text(re.sub(r'(?<!/portfolio)/\?portfolio=1', '/portfolio/?portfolio=1', text))
+                  file.write_text(re.sub(r'(?<=["\x27\x60])/\?portfolio=1', '/portfolio/?portfolio=1', text))
           PY
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -42,5 +42,3 @@ jobs:
     environment: github-pages
     steps:
       - uses: actions/deploy-pages@v4
-
-      
